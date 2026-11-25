@@ -51,7 +51,7 @@ header h1{font-size:2.4rem;font-weight:normal;line-height:1.15;letter-spacing:-.
 header h1 a{color:inherit;text-decoration:none;}
 .subtitle{color:var(--muted);font-style:italic;margin-top:.3rem;}
 /* Availability line: the first thing a recruiter needs after the role */
-.status{font-family:var(--sans);font-size:1rem;line-height:1.5;color:var(--text);margin-top:.9rem;}
+.status{font-family:var(--sans);font-size:1rem;line-height:1.5;color:var(--text);margin-top:.9rem;padding-left:1.05em;text-indent:-1.05em;}
 .status::before{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--accent);margin-right:.55em;vertical-align:.08em;}
 /* Main actions under the availability line: Request CV (button) + Contact (link) */
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem;margin-top:1.1rem;font-family:var(--sans);font-size:.95rem;}
