@@ -148,6 +148,8 @@ article blockquote{border-left:2px solid var(--rule);padding-left:1rem;color:var
 .motto{font-style:italic;font-size:1.25rem;line-height:1.4;margin-bottom:1.2rem;}
 
 /* STATS (small key figures in a row) */
+.years h3{margin-top:1.4rem;}
+.years p{margin-top:.3rem;}
 .stats{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin-top:1.4rem;}
 .stats div{display:flex;flex-direction:column;}
 .stats strong{font-size:1.5rem;font-weight:normal;line-height:1.2;}
