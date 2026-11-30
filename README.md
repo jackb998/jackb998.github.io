@@ -24,7 +24,7 @@ Switch language with the **EN · IT · FR** selector in the menu of every page.
 
 ## Built with
 
-Plain **HTML and CSS**, a few lines of vanilla JavaScript. No frameworks, no build step. The only third-party script is the Buy Me a Coffee button on the contact page.
+Plain **HTML and CSS**, a few lines of vanilla JavaScript. No frameworks, no build step. The only third-party script is the contact form's anti-spam check (Formdall), on the contact page.
 
 - Hosted for free on **GitHub Pages** (branch `main`, root folder)
 - Classic editorial design, light and dark mode (automatic or with the ☾/☀ button)

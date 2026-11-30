@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <!-- SECURITY: the browser only runs the scripts listed here. If you edit a script block on this page,
      its sha256 hash must be updated too (the browser console shows the new hash). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://api.formdall.de 'sha256-4Yrdpgwb+3U5E+kmF1oXtE/e45D5LAAqmm6DZiWCTQQ=' https://cdnjs.buymeacoffee.com; style-src 'self' 'unsafe-inline' https://cdn.buymeacoffee.com; img-src 'self' data: https://cdn.buymeacoffee.com https://www.buymeacoffee.com https://buymeacoffee.com; font-src 'self' https://cdn.buymeacoffee.com; connect-src 'self' https://api.formdall.de; frame-src https://www.buymeacoffee.com https://buymeacoffee.com; form-action https://api.formdall.de; worker-src blob: data:; object-src 'none'; base-uri 'self'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://api.formdall.de 'sha256-g4UINutqqRbxLNg09FfaAowDbp1NLbyB3Hrph+o7Bi8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.formdall.de; frame-src 'none'; form-action https://api.formdall.de; worker-src blob: data:; object-src 'none'; base-uri 'self'"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <title>Contatti – Jacopo Beghetto</title>
 <meta name="description" content="Contatta Jacopo Beghetto, Data & BI Analyst a Losanna: per restare in contatto, richiedere il CV o proporre una posizione."/>
@@ -67,15 +67,17 @@
       <label><input type="radio" name="topic" value="Hire me"/> Vuoi assumermi?</label>
     </fieldset>
 
-    <label>Nome<input type="text" name="name" autocomplete="name" required/></label>
-    <label>Email<input type="email" name="email" autocomplete="email" required/></label>
+    <p class="form-note">I campi con * sono obbligatori.</p>
+
+    <label><span>Nome</span><input type="text" name="name" autocomplete="name" required/></label>
+    <label><span>Email</span><input type="email" name="email" autocomplete="email" required/></label>
 
     <!-- "Richiedi il mio CV" (facoltativo) e "Vuoi assumermi?" (obbligatorio) -->
-    <label class="company-field" hidden>Azienda<input type="text" name="company" autocomplete="organization"/></label>
+    <label class="company-field" hidden><span>Azienda</span><input type="text" name="company" autocomplete="organization"/></label>
     <!-- Solo per "Vuoi assumermi?" -->
-    <label class="role-field" hidden>Ruolo<input type="text" name="role" placeholder="es. BI Analyst, Losanna"/></label>
+    <label class="role-field" hidden><span>Ruolo</span><input type="text" name="role" placeholder="es. BI Analyst, Losanna"/></label>
 
-    <label>Messaggio<textarea name="message" id="message" required></textarea></label>
+    <label><span>Messaggio</span><textarea name="message" id="message" required></textarea></label>
     <label class="check cv-extra" hidden><input type="checkbox" name="cv_request" value="Yes"/> Inviami anche il tuo CV</label>
 
     <!-- Anti-spam (dallo snippet Formdall, non modificare): campo nascosto che compilano solo i bot e verifica ALTCHA -->
@@ -140,11 +142,16 @@ checkHash();
 // Testi del controllo anti-spam in italiano (il widget ALTCHA contiene solo l'inglese)
 customElements.whenDefined('altcha-widget').then(()=>globalThis.$altcha.i18n.set('it',{"label": "Non sono un robot", "verify": "Verifica", "verifying": "Verifica in corso...", "verified": "Verificato", "loading": "Caricamento...", "error": "Verifica non riuscita. Riprova più tardi.", "expired": "Verifica scaduta. Riprova.", "verificationRequired": "Verifica obbligatoria!", "waitAlert": "Verifica in corso... attendi.", "reload": "Ricarica", "cancel": "Annulla", "ariaLinkLabel": "Altcha (sito ufficiale)", "footer": "Protetto da <a href=\"https://altcha.org/\" tabindex=\"-1\" target=\"_blank\" aria-label=\"Altcha (sito ufficiale)\">ALTCHA</a>"}));
 
+let sending=false;
 form.addEventListener('submit',async function(e){
   e.preventDefault();
   const data=new FormData(form);
   // Campo anti-spam nascosto: lo compilano solo i bot, quindi non si invia nulla
   if(data.get('_url')) return;
+  if(sending) return;
+  sending=true;
+  const btn=document.getElementById('sendBtn');
+  btn.setAttribute('aria-disabled','true');
   // Oggetto dell'email, es. "Hire me + CV request – jackb998.github.io (IT)"
   const topic=data.get('topic');
   data.set('subject',topic+(topic==='Hire me'&&data.get('cv_request')?' + CV request':'')+' – jackb998.github.io (IT)');
@@ -159,10 +166,11 @@ form.addEventListener('submit',async function(e){
     note.textContent=topic==='CV request'?'Grazie, la richiesta è stata inviata. Ti risponderò via email.':'Grazie, il messaggio è stato inviato. Ti risponderò via email.';
   }catch(err){
     note.innerHTML='Spiacente, non è stato possibile inviare il messaggio. Contattami su <a href="https://linkedin.com/in/jacopo-beghetto" target="_blank" rel="noopener">LinkedIn</a>.';
+  }finally{
+    sending=false;
+    btn.removeAttribute('aria-disabled');
   }
 });
 </script>
-<!-- Bottone flottante di Buy Me a Coffee (solo in questa pagina). Togli queste righe per nasconderlo. -->
-<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="gq974fttf9y" data-description="Support me on Buy me a coffee!" data-message="" data-color="#8c2f1f" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
 </body>
 </html>

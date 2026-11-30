@@ -158,6 +158,9 @@ article blockquote{border-left:2px solid var(--rule);padding-left:1rem;color:var
 .form button{align-self:flex-start;font-family:var(--sans);font-size:.95rem;background:var(--text);color:var(--bg);border:none;border-radius:3px;padding:.7rem 1.4rem;cursor:pointer;}
 .form button:hover{background:var(--accent);}
 .form-note{font-family:var(--sans);font-size:.8rem;color:var(--muted);}
+/* Required fields get a * after their label */
+.form label:has(:required) > span::after{content:" *";color:var(--accent);}
+.form button[aria-disabled="true"]{opacity:.6;cursor:progress;}
 .hidden,.form [hidden]{display:none;}
 /* ALTCHA anti-spam check (Formdall): same colours as the form fields, in light and dark */
 altcha-widget{display:block;--altcha-max-width:100%;--altcha-border-radius:3px;--altcha-border-color:var(--field-line);--altcha-color-base:var(--field);--altcha-color-base-content:var(--text);--altcha-color-primary:var(--accent);--altcha-color-neutral:var(--rule);font-family:var(--sans);font-size:.9rem;}
