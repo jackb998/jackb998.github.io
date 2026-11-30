@@ -195,6 +195,9 @@ footer{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--rule);font-fa
   .posts li{flex-direction:column;gap:0;}
   .form button{align-self:stretch;}
   .contact li{padding:.4rem 0;}
+  /* Large text: long links, titles and dates wrap instead of widening the page */
+  .contact a,.entry h3{overflow-wrap:anywhere;}
+  .date{white-space:normal;}
   .contact span{display:block;}
   .form .choice{flex-direction:column;}
   .form .choice label,.form label.check{padding:.3rem 0;}
