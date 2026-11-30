@@ -67,6 +67,7 @@ header h1 a{color:inherit;text-decoration:none;}
 nav{margin-top:1.6rem;padding:.7rem 0;border-top:1px solid var(--text);border-bottom:1px solid var(--rule);font-family:var(--sans);font-size:.9rem;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;}
 nav a{color:var(--text);text-decoration:none;padding:.2rem 0;}
 nav a:hover,nav a[aria-current="page"]{color:var(--accent);}
+nav a[aria-current="page"]{text-decoration:underline;}
 /* Language switch EN · IT · FR, pushed to the right of the menu; the current language is not a link */
 .langs{margin-left:auto;display:flex;border:1px solid var(--rule);border-radius:3px;font-size:.82rem;letter-spacing:.04em;}
 .langs a,.langs span{padding:.2rem .5rem;}
