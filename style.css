@@ -55,8 +55,8 @@ strong{font-weight:600;}
 main:focus{outline:none;}
 
 /* HEADER */
-header h1{font-size:2.4rem;font-weight:normal;line-height:1.15;letter-spacing:-.01em;}
-header h1 a{color:inherit;text-decoration:none;}
+header h1,header .name{font-size:2.4rem;font-weight:normal;line-height:1.15;letter-spacing:-.01em;}
+header h1 a,header .name a{color:inherit;text-decoration:none;}
 .subtitle{color:var(--muted);font-style:italic;margin-top:.3rem;}
 /* Availability line: the first thing a recruiter needs after the role */
 .status{font-family:var(--sans);font-size:1rem;line-height:1.5;color:var(--text);margin-top:.9rem;padding-left:1.05em;text-indent:-1.05em;}
@@ -199,7 +199,7 @@ footer{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--rule);font-fa
   nav.sub-nav{padding:0;row-gap:0;}
   body{font-size:1.05rem;}
   .page{padding-top:2.2rem;}
-  header h1{font-size:2rem;}
+  header h1,header .name{font-size:2rem;}
   dl.skills{grid-template-columns:1fr;gap:.1rem;}
   dl.skills dd{margin-bottom:.7rem;}
   .posts li{flex-direction:column;gap:0;}
