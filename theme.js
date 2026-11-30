@@ -26,6 +26,8 @@
     if(!btn) return;
     btn.hidden=false;
     label(btn);
+    // The device can switch theme while the page is open: keep the label right
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){label(btn);});
     btn.addEventListener('click',function(){
       var next=isDark()?'light':'dark';
       root.setAttribute('data-theme',next);
