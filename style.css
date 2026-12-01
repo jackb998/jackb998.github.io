@@ -111,6 +111,9 @@ p,li,dd{text-wrap:pretty;}
 /* Digits of equal width in dates and results */
 .date,.timeline .when,.timeline .result,.stats strong{font-variant-numeric:tabular-nums;}
 
+/* Line length: about 75 characters; titles and dates keep the full column */
+section > p,.entry p,.entry li{max-width:33.75em;}
+
 /* KEY FACTS (permit, languages) at the top of About */
 .facts{list-style:none;font-family:var(--sans);font-size:1rem;line-height:1.5;margin-bottom:var(--space-head);padding-left:calc(var(--indent) - 1px);border-left:1px solid var(--rule);}
 .facts li + li{margin-top:var(--space-tight);}
