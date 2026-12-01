@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <!-- SECURITY: the browser only runs the scripts listed here. If you edit a script block on this page,
      its sha256 hash must be updated too (the browser console shows the new hash). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://api.formdall.de 'sha256-m56YuTx0MTc1AyhhAXDCtAQbUw1fnIe5AsJ1StA3L8s='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.formdall.de; frame-src 'none'; form-action https://api.formdall.de; worker-src blob: data:; object-src 'none'; base-uri 'self'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://api.formdall.de 'sha256-A2AFXv/5HMM7N+cyrE3x9wa9yQg1Zahe1xInpqi4qbo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.formdall.de; frame-src 'none'; form-action https://api.formdall.de; worker-src blob: data:; object-src 'none'; base-uri 'self'"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <title>Contact – Jacopo Beghetto</title>
 <meta name="description" content="Get in touch with Jacopo Beghetto, Data & BI Analyst in Lausanne: connect, request his CV or discuss a role."/>
@@ -62,15 +62,15 @@
 
     <p class="form-note">Fields marked * are required.</p>
 
-    <label><span>Name</span><input type="text" name="name" autocomplete="name" required/></label>
-    <label><span>Email</span><input type="email" name="email" autocomplete="email" required/></label>
+    <label><span>Name</span><input type="text" name="name" autocomplete="name" maxlength="100" dir="auto" required/></label>
+    <label><span>Email</span><input type="email" name="email" autocomplete="email" maxlength="254" pattern="[^@]+@[^@]+\.[^@]+" title="Please enter a full address, e.g. name@example.com" required/></label>
 
     <!-- "Request my CV" (optional) and "Hire me" (required) -->
-    <label class="company-field" hidden><span>Company</span><input type="text" name="company" autocomplete="organization"/></label>
+    <label class="company-field" hidden><span>Company</span><input type="text" name="company" autocomplete="organization" maxlength="150" dir="auto"/></label>
     <!-- Only for "Hire me" -->
-    <label class="role-field" hidden><span>Role</span><input type="text" name="role" placeholder="e.g. BI Analyst, Lausanne"/></label>
+    <label class="role-field" hidden><span>Role</span><input type="text" name="role" maxlength="150" dir="auto" placeholder="e.g. BI Analyst, Lausanne"/></label>
 
-    <label><span>Message</span><textarea name="message" id="message" required></textarea></label>
+    <label><span>Message</span><textarea name="message" id="message" dir="auto" required></textarea></label>
     <label class="check cv-extra" hidden><input type="checkbox" name="cv_request" value="Yes"/> Request my CV too</label>
 
     <!-- Anti-spam (from the Formdall snippet, keep unchanged): hidden field that only bots fill in, and the ALTCHA check -->
@@ -142,6 +142,9 @@ function checkHash(){
 }
 window.addEventListener('hashchange',checkHash);
 checkHash();
+
+// Spaces at the edges are removed, so a field with only spaces counts as empty
+form.querySelectorAll('input[type="text"]:not([name="_url"]),textarea').forEach(f=>f.addEventListener('change',()=>{f.value=f.value.trim();}));
 
 let sending=false;
 form.addEventListener('submit',async function(e){

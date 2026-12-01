@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <!-- SECURITY: the browser only runs the scripts listed here. If you edit a script block on this page,
      its sha256 hash must be updated too (the browser console shows the new hash). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://api.formdall.de 'sha256-ueDIsPAMuUNp4k4aNyG+Uqr2xA6YSDaGTxv7hsEz6LM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.formdall.de; frame-src 'none'; form-action https://api.formdall.de; worker-src blob: data:; object-src 'none'; base-uri 'self'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://api.formdall.de 'sha256-Z2zhnhS6pUOE4n5cxGfyO9PoRZw/HehBDj5JY2oa4vQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.formdall.de; frame-src 'none'; form-action https://api.formdall.de; worker-src blob: data:; object-src 'none'; base-uri 'self'"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <title>Contact – Jacopo Beghetto</title>
 <meta name="description" content="Contactez Jacopo Beghetto, Data & BI Analyst à Lausanne : pour rester en contact, demander son CV ou proposer un poste."/>
@@ -63,15 +63,15 @@
 
     <p class="form-note">Les champs marqués * sont obligatoires.</p>
 
-    <label><span>Nom</span><input type="text" name="name" autocomplete="name" required/></label>
-    <label><span>E-mail</span><input type="email" name="email" autocomplete="email" required/></label>
+    <label><span>Nom</span><input type="text" name="name" autocomplete="name" maxlength="100" dir="auto" required/></label>
+    <label><span>E-mail</span><input type="email" name="email" autocomplete="email" maxlength="254" pattern="[^@]+@[^@]+\.[^@]+" title="Saisissez une adresse complète, ex. nom@example.com" required/></label>
 
     <!-- "Demander mon CV" (facultatif) et "Me recruter ?" (obligatoire) -->
-    <label class="company-field" hidden><span>Entreprise</span><input type="text" name="company" autocomplete="organization"/></label>
+    <label class="company-field" hidden><span>Entreprise</span><input type="text" name="company" autocomplete="organization" maxlength="150" dir="auto"/></label>
     <!-- Seulement pour "Me recruter ?" -->
-    <label class="role-field" hidden><span>Poste</span><input type="text" name="role" placeholder="ex. BI Analyst, Lausanne"/></label>
+    <label class="role-field" hidden><span>Poste</span><input type="text" name="role" maxlength="150" dir="auto" placeholder="ex. BI Analyst, Lausanne"/></label>
 
-    <label><span>Message</span><textarea name="message" id="message" required></textarea></label>
+    <label><span>Message</span><textarea name="message" id="message" dir="auto" required></textarea></label>
     <label class="check cv-extra" hidden><input type="checkbox" name="cv_request" value="Yes"/> Demander aussi mon CV</label>
 
     <!-- Anti-spam (extrait Formdall, ne pas modifier) : champ caché rempli seulement par les robots et vérification ALTCHA -->
@@ -146,6 +146,9 @@ checkHash();
 
 // Textes de la vérification anti-spam en français (le widget ALTCHA ne contient que l'anglais)
 customElements.whenDefined('altcha-widget').then(()=>globalThis.$altcha.i18n.set('fr',{"label": "Je ne suis pas un robot", "verify": "Vérifier", "verifying": "Vérification en cours...", "verified": "Vérifié", "loading": "Chargement...", "error": "La vérification a échoué. Réessayez plus tard.", "expired": "Vérification expirée. Réessayez.", "verificationRequired": "Vérification requise !", "waitAlert": "Vérification en cours... veuillez patienter.", "reload": "Recharger", "cancel": "Annuler", "ariaLinkLabel": "Altcha (site officiel)", "footer": "Protégé par <a href=\"https://altcha.org/\" tabindex=\"-1\" target=\"_blank\" aria-label=\"Altcha (site officiel)\">ALTCHA</a>"}));
+
+// Les espaces aux extrémités sont retirés : un champ rempli d'espaces compte comme vide
+form.querySelectorAll('input[type="text"]:not([name="_url"]),textarea').forEach(f=>f.addEventListener('change',()=>{f.value=f.value.trim();}));
 
 let sending=false;
 form.addEventListener('submit',async function(e){
