@@ -243,6 +243,17 @@ footer{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--rule);font-fa
   .form .choice label,.form label.check{padding:.3rem 0;}
 }
 
+/* TOUCH, wider than a phone (tablet, phone on its side): menu targets 44px high, all on one row */
+@media (any-pointer:coarse) and (min-width:641px){
+  nav.main-nav{align-items:center;gap:0 .5rem;padding:.35rem 0;}
+  .main-nav ul{gap:0 1rem;}
+  nav .theme-btn + .langs{margin-left:0;}
+  .theme-btn{min-width:44px;min-height:44px;}
+  .langs a,.langs span{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;}
+  .main-nav ul a,.sub-nav a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;}
+  nav.sub-nav{padding:0;row-gap:0;}
+}
+
 /* LARGE SCREENS: slightly bigger text and column */
 @media (min-width:1600px){
   body{font-size:1.2rem;}
