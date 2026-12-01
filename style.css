@@ -195,8 +195,8 @@ article blockquote{border-left:2px solid var(--rule);padding-left:1rem;color:var
 .form ::placeholder{color:var(--muted);opacity:1;}
 .form textarea{min-height:8rem;resize:vertical;}
 .form button{align-self:flex-start;font-family:var(--sans);font-size:1rem;background:var(--text);color:var(--bg);border:none;border-radius:3px;padding:.7rem 1.4rem;cursor:pointer;}
-@media (hover:hover) and (pointer:fine){.form button:hover{background:var(--accent);}}
-.form-note{font-family:var(--sans);font-size:var(--t-small);color:var(--muted);}
+@media (hover:hover) and (pointer:fine){.form button:not([aria-disabled="true"]):hover{background:var(--accent);}}
+.form-note{font-family:var(--sans);font-size:var(--t-small);color:var(--muted);max-width:33.75em;}
 /* Sending failed: stands out from the other notes */
 .form-note.error{color:var(--text);}
 /* Field to correct, marked only after the visitor has tried it */
@@ -225,7 +225,7 @@ altcha-widget{display:block;--altcha-max-width:100%;--altcha-border-radius:3px;-
 
 /* BUTTONS UNDER THE FINGER: pressed look; labels are not selected by a long press.
    Hover styles above apply only with a mouse, so they do not stay on after a tap. */
-.button:active,.form button:active{background:var(--accent);color:var(--bg);}
+.button:active,.form button:not([aria-disabled="true"]):active{background:var(--accent);color:var(--bg);}
 .theme-btn:active,.menu-btn:active{border-color:var(--accent);color:var(--accent);}
 .button,.form button,.theme-btn,.menu-btn{-webkit-user-select:none;user-select:none;}
 
