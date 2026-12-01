@@ -9,6 +9,14 @@
     var t=root.getAttribute('data-theme');
     return t ? t==='dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
+  // Browser bar on phones: same colour as the page (--bg in style.css, light and dark)
+  var bar=document.createElement('meta');
+  bar.name='theme-color';
+  document.head.appendChild(bar);
+  function paintBar(){bar.content=isDark()?'#1b1a17':'#fbf9f4';}
+  paintBar();
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintBar);
+
   // Button label: [to light, to dark] in each language
   var texts={
     en:['Switch to light mode','Switch to dark mode'],
@@ -33,6 +41,7 @@
       root.setAttribute('data-theme',next);
       try{localStorage.setItem('theme',next);}catch(e){}
       label(btn);
+      paintBar();
     });
   });
 })();
