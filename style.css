@@ -7,6 +7,7 @@
   --muted: #5f5d57;    /* dates, secondary text */
   --rule: #dcd8ce;     /* thin lines */
   --accent: #8c2f1f;   /* links */
+  --tap: rgba(140,47,31,.15); /* flash under the finger */
   --field: #ffffff;    /* form fields */
   --field-line: #857f73; /* borders of form fields (at least 3:1) */
   --serif: "Iowan Old Style", "Charter", "Palatino Linotype", Palatino, Georgia, serif;
@@ -34,6 +35,7 @@
     --muted: #a39e93;
     --rule: #3a3833;
     --accent: #e0957f;
+    --tap: rgba(224,149,127,.2);
     --field: #24231f;
     --field-line: #7d796f;
   }
@@ -44,6 +46,7 @@
   --muted: #a39e93;
   --rule: #3a3833;
   --accent: #e0957f;
+  --tap: rgba(224,149,127,.2);
   --field: #24231f;
   --field-line: #7d796f;
 }
@@ -52,14 +55,14 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;}}
 
 *{margin:0;padding:0;box-sizing:border-box;}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:var(--tap);}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth;}}
 img{max-width:100%;height:auto;}
 body{background:var(--bg);color:var(--text);font-family:var(--serif);font-size:1.125rem;line-height:1.65;}
 .page{max-width:680px;margin:0 auto;padding:3.5rem 1.25rem 2rem;}
 
 a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;}
-a:hover{text-decoration-thickness:2px;}
+@media (hover:hover) and (pointer:fine){a:hover{text-decoration-thickness:2px;}}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
 strong{font-weight:600;}
 /* Skip link: hidden until reached with the keyboard */
@@ -79,7 +82,8 @@ header h1 a,header .name a{color:inherit;text-decoration:none;}
 .actions .button{margin-top:0;}
 nav{margin-top:1.6rem;padding:.7rem 0;border-top:1px solid var(--text);border-bottom:1px solid var(--rule);font-family:var(--sans);font-size:var(--t-small);display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;}
 nav a{color:var(--text);text-decoration:none;padding:.2rem 0;}
-nav a:hover,nav a[aria-current="page"]{color:var(--accent);}
+nav a[aria-current="page"]{color:var(--accent);}
+@media (hover:hover) and (pointer:fine){nav a:hover{color:var(--accent);}}
 nav a[aria-current="page"]{text-decoration:underline;}
 /* Language switch EN · IT · FR, pushed to the right of the menu; the current language is not a link */
 .langs{margin-left:auto;display:flex;border:1px solid var(--rule);border-radius:3px;font-size:var(--t-small);letter-spacing:.04em;}
@@ -88,17 +92,17 @@ nav a[aria-current="page"]{text-decoration:underline;}
 .langs span[aria-current]{color:var(--accent);font-weight:600;}
 /* Light/dark button, next to the language switch */
 .theme-btn{font-family:var(--sans);font-size:1rem;line-height:1;color:var(--text);background:none;border:1px solid var(--rule);border-radius:3px;padding:.3rem .55rem;cursor:pointer;}
-.theme-btn:hover{border-color:var(--accent);}
+@media (hover:hover) and (pointer:fine){.theme-btn:hover{border-color:var(--accent);}}
 nav .theme-btn{margin-left:auto;}
 nav .theme-btn + .langs{margin-left:.5rem;}
 /* Main menu (macro sections) and home sub-menu (sections of the home page) */
 .main-nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;}
 .menu-btn{display:none;font-family:var(--sans);font-size:var(--t-small);color:var(--text);background:none;border:1px solid var(--rule);border-radius:3px;padding:.3rem .8rem;cursor:pointer;}
-.menu-btn:hover{border-color:var(--accent);}
+@media (hover:hover) and (pointer:fine){.menu-btn:hover{border-color:var(--accent);}}
 .menu-btn span{display:inline-block;margin-right:.4rem;}
 nav.sub-nav{margin-top:0;border-top:none;padding:.5rem 0;font-size:var(--t-small);}
 nav.sub-nav a{color:var(--muted);}
-nav.sub-nav a:hover{color:var(--accent);}
+@media (hover:hover) and (pointer:fine){nav.sub-nav a:hover{color:var(--accent);}}
 
 /* SECTIONS */
 section,section > h2:not(:first-child){margin-top:var(--space-section);}
@@ -124,7 +128,7 @@ p + .entry,.entry + .actions{margin-top:var(--space-entry);}
 .entry-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-tight) 1rem;flex-wrap:wrap;}
 /* Company links in titles: text colour, the role stays first */
 .entry-head h3 a{color:inherit;text-decoration-color:var(--field-line);}
-.entry-head h3 a:hover{color:var(--accent);text-decoration-color:currentColor;}
+@media (hover:hover) and (pointer:fine){.entry-head h3 a:hover{color:var(--accent);text-decoration-color:currentColor;}}
 .date{font-family:var(--sans);font-size:var(--t-small);color:var(--muted);white-space:nowrap;}
 .where{color:var(--muted);font-style:italic;}
 .entry .where{margin-top:var(--space-tight);}
@@ -191,7 +195,7 @@ article blockquote{border-left:2px solid var(--rule);padding-left:1rem;color:var
 .form ::placeholder{color:var(--muted);opacity:1;}
 .form textarea{min-height:8rem;resize:vertical;}
 .form button{align-self:flex-start;font-family:var(--sans);font-size:1rem;background:var(--text);color:var(--bg);border:none;border-radius:3px;padding:.7rem 1.4rem;cursor:pointer;}
-.form button:hover{background:var(--accent);}
+@media (hover:hover) and (pointer:fine){.form button:hover{background:var(--accent);}}
 .form-note{font-family:var(--sans);font-size:var(--t-small);color:var(--muted);}
 /* Required fields get a * after their label */
 .form label:has(:required) > span::after{content:" *";color:var(--accent);}
@@ -206,8 +210,13 @@ altcha-widget{display:block;--altcha-max-width:100%;--altcha-border-radius:3px;-
 
 /* BUTTONS (link that looks like a button) */
 .button{display:inline-block;font-family:var(--sans);font-size:1rem;text-decoration:none;background:var(--text);color:var(--bg);border-radius:3px;padding:.7rem 1.4rem;margin-top:1rem;}
-.button:hover{background:var(--accent);color:var(--bg);}
+@media (hover:hover) and (pointer:fine){.button:hover{background:var(--accent);color:var(--bg);}}
 
+/* BUTTONS UNDER THE FINGER: pressed look; labels are not selected by a long press.
+   Hover styles above apply only with a mouse, so they do not stay on after a tap. */
+.button:active,.form button:active{background:var(--accent);color:var(--bg);}
+.theme-btn:active,.menu-btn:active{border-color:var(--accent);color:var(--accent);}
+.button,.form button,.theme-btn,.menu-btn{-webkit-user-select:none;user-select:none;}
 
 footer{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--rule);font-family:var(--sans);font-size:var(--t-small);color:var(--muted);}
 
