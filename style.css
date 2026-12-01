@@ -11,6 +11,11 @@
   --field-line: #857f73; /* borders of form fields (at least 3:1) */
   --serif: "Iowan Old Style", "Charter", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: -apple-system, "Segoe UI", system-ui, sans-serif;
+  /* TEXT SIZES: body text is set on body; interface text (buttons, key facts) is 1rem */
+  --t-display: clamp(2.5rem, 1.9rem + 2.6vw, 3.25rem); /* name */
+  --t-heading: 1.75rem; /* section titles */
+  --t-title: 1.2rem;    /* jobs, projects */
+  --t-small: .875rem;   /* menu, dates, labels, footer */
 }
 /* Dark version: automatic if the visitor's device is in dark mode,
    or forced with the light/dark button (data-theme on <html>) */
@@ -55,7 +60,7 @@ strong{font-weight:600;}
 main:focus{outline:none;}
 
 /* HEADER */
-header h1,header .name{font-size:2.4rem;font-weight:normal;line-height:1.15;letter-spacing:-.01em;}
+header h1,header .name{font-size:var(--t-display);font-weight:normal;line-height:1.08;letter-spacing:-.02em;}
 header h1 a,header .name a{color:inherit;text-decoration:none;}
 .subtitle{color:var(--muted);font-style:italic;margin-top:.3rem;}
 /* Availability line: the first thing a recruiter needs after the role */
@@ -89,8 +94,8 @@ nav.sub-nav a:hover{color:var(--accent);}
 
 /* SECTIONS */
 section{margin-top:3rem;}
-h2{font-family:var(--sans);font-size:1rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text);border-bottom:1px solid var(--rule);padding-bottom:.4rem;margin-bottom:1.2rem;}
-h3{font-size:1.15rem;font-weight:600;}
+h2{font-family:var(--serif);font-size:var(--t-heading);font-weight:normal;line-height:1.2;letter-spacing:-.01em;color:var(--text);border-bottom:1px solid var(--rule);padding-bottom:.4rem;margin-bottom:1.2rem;}
+h3{font-size:var(--t-title);font-weight:600;line-height:1.35;}
 p + p{margin-top:1rem;}
 
 /* KEY FACTS (permit, languages) at the top of About */
@@ -124,7 +129,7 @@ dl.skills dd{overflow-wrap:anywhere;}
 .posts .date{min-width:6.5rem;padding-top:.15rem;}
 
 /* BLOG POST */
-article h1{font-size:2rem;font-weight:normal;line-height:1.2;margin-top:3rem;}
+article h1{font-size:2.25rem;font-weight:normal;line-height:1.2;margin-top:3rem;}
 article .date{display:block;margin:.5rem 0 2rem;}
 article p{margin-bottom:1.1rem;}
 article p + p{margin-top:0;}
@@ -149,14 +154,14 @@ article blockquote{border-left:2px solid var(--rule);padding-left:1rem;color:var
 .timeline p + p{margin-top:.3rem;}
 
 /* MOTTO (short quote at the top of the sport story) */
-.motto{font-style:italic;font-size:1.25rem;line-height:1.4;margin-bottom:1.2rem;}
+.motto{font-style:italic;font-size:var(--t-title);line-height:1.4;margin-bottom:1.2rem;}
 
 /* STATS (small key figures in a row) */
 .years h3{margin-top:1.4rem;}
 .years p{margin-top:.3rem;}
 .stats{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin-top:1.4rem;}
 .stats div{display:flex;flex-direction:column;}
-.stats strong{font-size:1.5rem;font-weight:normal;line-height:1.2;}
+.stats strong{font-size:var(--t-heading);font-weight:normal;line-height:1.2;}
 .stats span{font-family:var(--sans);font-size:.8rem;color:var(--muted);}
 
 /* CONTACT */
@@ -204,9 +209,9 @@ footer{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--rule);font-fa
   .langs a,.langs span{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;}
   .main-nav ul a,.sub-nav a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;}
   nav.sub-nav{padding:0;row-gap:0;}
+  :root{--t-heading:1.6rem;}
   body{font-size:1.05rem;}
   .page{padding-top:2.2rem;}
-  header h1,header .name{font-size:2rem;}
   dl.skills{grid-template-columns:1fr;gap:.1rem;}
   dl.skills dd{margin-bottom:.7rem;}
   .posts li{flex-direction:column;gap:0;}
