@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <!-- SECURITY: the browser only runs the scripts listed here. If you edit a script block on this page,
      its sha256 hash must be updated too (the browser console shows the new hash). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://api.formdall.de 'sha256-A2AFXv/5HMM7N+cyrE3x9wa9yQg1Zahe1xInpqi4qbo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.formdall.de; frame-src 'none'; form-action https://api.formdall.de; worker-src blob: data:; object-src 'none'; base-uri 'self'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://api.formdall.de 'sha256-IEHi1NvfAvkk3H9mMsgwqfEderFokLYMDb5aCZRjDkw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.formdall.de; frame-src 'none'; form-action https://api.formdall.de; worker-src blob: data:; object-src 'none'; base-uri 'self'"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <title>Contact – Jacopo Beghetto</title>
 <meta name="description" content="Get in touch with Jacopo Beghetto, Data & BI Analyst in Lausanne: connect, request his CV or discuss a role."/>
@@ -153,15 +153,18 @@ form.addEventListener('submit',async function(e){
   // Hidden anti-spam field: only bots fill it in, so nothing is sent
   if(data.get('_url')) return;
   if(sending) return;
+  // Fields hidden by the chosen option are not sent
+  form.querySelectorAll('[hidden] [name]').forEach(f=>data.delete(f.name));
   sending=true;
   const btn=document.getElementById('sendBtn');
   btn.setAttribute('aria-disabled','true');
   // Email subject, e.g. "Hire me + CV request – jackb998.github.io"
   const topic=data.get('topic');
   data.set('subject',topic+(topic==='Hire me'&&data.get('cv_request')?' + CV request':'')+' – jackb998.github.io');
+  note.classList.remove('error');
   note.textContent='Sending...';
   try{
-    const res=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'}});
+    const res=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'},signal:AbortSignal.timeout?.(30000)});
     const out=await res.json();
     if(!res.ok||!out.success) throw new Error(out.message);
     form.reset();
@@ -169,7 +172,9 @@ form.addEventListener('submit',async function(e){
     updateForm();
     note.textContent=topic==='CV request'?'Thank you, your request has been sent. I will reply by email.':'Thank you, your message has been sent. I will reply by email.';
   }catch(err){
-    note.innerHTML='Sorry, the message could not be sent. Please contact me on <a href="https://linkedin.com/in/jacopo-beghetto" target="_blank" rel="noopener">LinkedIn</a>.';
+    form.querySelector('altcha-widget').reset?.();
+    note.classList.add('error');
+    note.innerHTML=(err.name==='TimeoutError'?'The server is not answering. Your message may not have been sent. Please contact me on ':'Sorry, the message could not be sent. Please contact me on ')+'<a href="https://linkedin.com/in/jacopo-beghetto" target="_blank" rel="noopener">LinkedIn</a>.';
   }finally{
     sending=false;
     btn.removeAttribute('aria-disabled');
