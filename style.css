@@ -112,27 +112,28 @@ p,li,dd{text-wrap:pretty;}
 .date,.timeline .when,.timeline .result,.stats strong{font-variant-numeric:tabular-nums;}
 
 /* KEY FACTS (permit, languages) at the top of About */
-.facts{list-style:none;font-family:var(--sans);font-size:1rem;line-height:1.5;margin-bottom:1.2rem;padding-left:.9rem;border-left:1px solid var(--rule);}
-.facts li + li{margin-top:.25rem;}
+.facts{list-style:none;font-family:var(--sans);font-size:1rem;line-height:1.5;margin-bottom:var(--space-head);padding-left:calc(var(--indent) - 1px);border-left:1px solid var(--rule);}
+.facts li + li{margin-top:var(--space-tight);}
 
 /* ENTRIES (experience, education, projects) */
-.entry{margin-bottom:1.8rem;}
-p + .entry{margin-top:1.8rem;}
-.entry-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;}
+.entry{margin-bottom:var(--space-entry);}
+p + .entry,.entry + .actions{margin-top:var(--space-entry);}
+.entry-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-tight) 1rem;flex-wrap:wrap;}
 /* Company links in titles: text colour, the role stays first */
 .entry-head h3 a{color:inherit;text-decoration-color:var(--field-line);}
 .entry-head h3 a:hover{color:var(--accent);text-decoration-color:currentColor;}
 .date{font-family:var(--sans);font-size:var(--t-small);color:var(--muted);white-space:nowrap;}
 .where{color:var(--muted);font-style:italic;}
-.entry ul{margin:.5rem 0 0 1.2rem;}
-.entry li{margin-bottom:.3rem;}
-.entry p{margin-top:.3rem;}
+.entry .where{margin-top:var(--space-tight);}
+.entry ul{margin:var(--space-item) 0 0 var(--indent);}
+.entry li + li{margin-top:var(--space-item);}
+.entry p{margin-top:var(--space-item);}
 
 /* APP ICON (next to a project name) */
 .app-icon{width:1.3em;height:1.3em;vertical-align:-.25em;margin-right:.45rem;}
 
 /* SKILLS */
-dl.skills{display:grid;grid-template-columns:11rem 1fr;gap:.5rem 1.2rem;}
+dl.skills{display:grid;grid-template-columns:11rem 1fr;gap:.75rem 1.25rem;}
 dl.skills dt{font-weight:600;}
 dl.skills dd{overflow-wrap:anywhere;}
 
@@ -225,8 +226,9 @@ footer{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--rule);font-fa
   :root{--t-heading:min(1.6rem, 11vw);}
   body{font-size:1.05rem;}
   .page{padding-top:2.2rem;}
-  dl.skills{grid-template-columns:1fr;gap:.1rem;}
-  dl.skills dd{margin-bottom:.7rem;}
+  dl.skills{grid-template-columns:1fr;gap:0;}
+  dl.skills dd{margin:var(--space-tight) 0 var(--space-text);}
+  dl.skills dd:last-child{margin-bottom:0;}
   .posts li{flex-direction:column;gap:0;}
   .form button{align-self:stretch;}
   .contact li{padding:.4rem 0;}
