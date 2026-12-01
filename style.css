@@ -16,6 +16,14 @@
   --t-heading: 1.75rem; /* section titles */
   --t-title: 1.2rem;    /* jobs, projects */
   --t-small: .875rem;   /* menu, dates, labels, footer */
+  /* SPACES: from lines that belong together to separate sections */
+  --space-tight: .25rem;   /* title, date, place */
+  --space-item: .5rem;     /* list items, title and text */
+  --space-text: 1rem;      /* paragraphs, skill groups on phone */
+  --space-head: 1.25rem;   /* under a section title */
+  --space-entry: 2rem;     /* between jobs or projects */
+  --space-section: 3.5rem; /* between sections */
+  --indent: 1.25rem;       /* lists and key facts */
 }
 /* Dark version: automatic if the visitor's device is in dark mode,
    or forced with the light/dark button (data-theme on <html>) */
@@ -93,10 +101,10 @@ nav.sub-nav a{color:var(--muted);}
 nav.sub-nav a:hover{color:var(--accent);}
 
 /* SECTIONS */
-section{margin-top:3rem;}
-h2{font-family:var(--serif);font-size:var(--t-heading);font-weight:normal;line-height:1.2;letter-spacing:-.01em;color:var(--text);border-bottom:1px solid var(--rule);padding-bottom:.4rem;margin-bottom:1.2rem;}
+section,section > h2:not(:first-child){margin-top:var(--space-section);}
+h2{font-family:var(--serif);font-size:var(--t-heading);font-weight:normal;line-height:1.2;letter-spacing:-.01em;color:var(--text);border-bottom:1px solid var(--rule);padding-bottom:var(--space-item);margin-bottom:var(--space-head);}
 h3{font-size:var(--t-title);font-weight:600;line-height:1.35;}
-p + p{margin-top:1rem;}
+p + p{margin-top:var(--space-text);}
 /* Line breaks: even titles, no single word left on the last line */
 h1,h2,h3{text-wrap:balance;}
 p,li,dd{text-wrap:pretty;}
