@@ -254,6 +254,17 @@ footer{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--rule);font-fa
   nav.sub-nav{padding:0;row-gap:0;}
 }
 
+/* TOUCH, any width, and all phones: form choices, send button and contact links 44px high */
+@media (max-width:640px),(any-pointer:coarse){
+  .actions{row-gap:0;}
+  .actions a:not(.button){display:inline-flex;align-items:center;min-height:44px;}
+  .form .choice{row-gap:0;}
+  .form .choice label,.form label.check{min-height:44px;padding:0;}
+  .form button{min-height:44px;}
+  .contact li{padding:0;}
+  .contact a{display:inline-flex;align-items:center;min-height:44px;}
+}
+
 /* LARGE SCREENS: slightly bigger text and column */
 @media (min-width:1600px){
   body{font-size:1.2rem;}
