@@ -197,6 +197,10 @@ article blockquote{border-left:2px solid var(--rule);padding-left:1rem;color:var
 .form button{align-self:flex-start;font-family:var(--sans);font-size:1rem;background:var(--text);color:var(--bg);border:none;border-radius:3px;padding:.7rem 1.4rem;cursor:pointer;}
 @media (hover:hover) and (pointer:fine){.form button:hover{background:var(--accent);}}
 .form-note{font-family:var(--sans);font-size:var(--t-small);color:var(--muted);}
+/* Sending failed: stands out from the other notes */
+.form-note.error{color:var(--text);}
+/* Field to correct, marked only after the visitor has tried it */
+.form input:user-invalid,.form textarea:user-invalid{border-color:var(--accent);}
 /* Required fields get a * after their label */
 .form label:has(:required) > span::after{content:" *";color:var(--accent);}
 .form button[aria-disabled="true"]{opacity:.6;cursor:progress;}
