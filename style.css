@@ -201,6 +201,13 @@ article blockquote{border-left:2px solid var(--rule);padding-left:1rem;color:var
 .form label:has(:required) > span::after{content:" *";color:var(--accent);}
 .form button[aria-disabled="true"]{opacity:.6;cursor:progress;}
 .hidden,.form [hidden]{display:none;}
+/* Extra fields (company, role, CV box) fade in when they appear; they go away at once.
+   With reduced motion they only fade, without moving. */
+.form .company-field,.form .role-field,.form .cv-extra{transition:opacity 180ms cubic-bezier(.23,1,.32,1),transform 180ms cubic-bezier(.23,1,.32,1);}
+@starting-style{.form .company-field,.form .role-field,.form .cv-extra{opacity:0;transform:translateY(-4px);}}
+@media (prefers-reduced-motion:reduce){
+  @starting-style{.form .company-field,.form .role-field,.form .cv-extra{transform:none;}}
+}
 /* ALTCHA anti-spam check (Formdall): same colours as the form fields, in light and dark */
 altcha-widget{display:block;--altcha-max-width:100%;--altcha-border-radius:3px;--altcha-border-color:var(--field-line);--altcha-color-base:var(--field);--altcha-color-base-content:var(--text);--altcha-color-primary:var(--accent);--altcha-color-neutral:var(--rule);font-family:var(--sans);font-size:var(--t-small);}
 .form .choice{border:none;display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;}
