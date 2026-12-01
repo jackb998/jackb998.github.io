@@ -12,7 +12,7 @@
   --serif: "Iowan Old Style", "Charter", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: -apple-system, "Segoe UI", system-ui, sans-serif;
   /* TEXT SIZES: body text is set on body; interface text (buttons, key facts) is 1rem */
-  --t-display: clamp(2.5rem, 1.9rem + 2.6vw, 3.25rem); /* name */
+  --t-display: min(clamp(2.5rem, 1.9rem + 2.6vw, 3.25rem), 20vw); /* name; 20vw keeps it on the page with very large text */
   --t-heading: 1.75rem; /* section titles */
   --t-title: 1.2rem;    /* jobs, projects */
   --t-small: .875rem;   /* menu, dates, labels, footer */
@@ -214,7 +214,7 @@ footer{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--rule);font-fa
   .langs a,.langs span{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;}
   .main-nav ul a,.sub-nav a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;}
   nav.sub-nav{padding:0;row-gap:0;}
-  :root{--t-heading:1.6rem;}
+  :root{--t-heading:min(1.6rem, 11vw);}
   body{font-size:1.05rem;}
   .page{padding-top:2.2rem;}
   dl.skills{grid-template-columns:1fr;gap:.1rem;}
